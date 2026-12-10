@@ -143,7 +143,7 @@ export interface LegalSearchIn {
   case_type?: string | null;
   act?: string | null;
   section?: string | null;
-  sources?: Array<"open_india_law" | "court_judgments" | "district_courts"> | null;
+  sources?: Array<"court_orders" | "court_judgments" | "district_courts"> | null;
   page?: number;
   page_size?: number;
 }

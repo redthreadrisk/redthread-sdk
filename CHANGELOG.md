@@ -3,6 +3,11 @@
 Both packages follow [semantic versioning](https://semver.org). Python and JavaScript are versioned and tagged
 separately (`python-v*`, `js-v*`).
 
+## 0.1.1 (Python) and 0.1.2 (JavaScript)
+
+- Court source ids are now court_orders, court_judgments, district_courts; responses no longer carry per-source
+  notes.
+
 ## 0.1.1 (JavaScript)
 
 - First release published from GitHub Actions with npm provenance (signed build attestation). No code changes.

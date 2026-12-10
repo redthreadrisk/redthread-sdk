@@ -178,7 +178,7 @@ LegalSearchIn = TypedDict("LegalSearchIn", {
     "case_type": Optional[str],
     "act": Optional[str],
     "section": Optional[str],
-    "sources": Optional[List[Literal["open_india_law", "court_judgments", "district_courts"]]],
+    "sources": Optional[List[Literal["court_orders", "court_judgments", "district_courts"]]],
     "page": int,
     "page_size": int,
 }, total=False)

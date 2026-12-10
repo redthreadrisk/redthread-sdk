@@ -1,2 +1,2 @@
 """The package version: the single source (pyproject.toml reads it, the User-Agent sends it)."""
-__version__ = "0.1.0"
+__version__ = "0.1.1"
