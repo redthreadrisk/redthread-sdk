@@ -3,6 +3,10 @@
 Both packages follow [semantic versioning](https://semver.org). Python and JavaScript are versioned and tagged
 separately (`python-v*`, `js-v*`).
 
+## 0.1.1 (JavaScript)
+
+- First release published from GitHub Actions with npm provenance (signed build attestation). No code changes.
+
 ## 0.1.0 (Python and JavaScript)
 
 First public release.
