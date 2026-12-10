@@ -342,7 +342,7 @@ class Legal(_Group):
                act: Optional[str] = None, section: Optional[str] = None, sources: Optional[List[str]] = None,
                page: int = 1, page_size: int = 25) -> JSON:
         """Search court cases by party name (3+ letters or digits). level: district | high | supreme | tribunal;
-        status: pending | disposed; sources: court_orders | court_judgments | district_courts. page 1-10,
+        status: pending | disposed; sources: court_orders | court_judgments | district_courts | court_records (paid accounts only). page 1-10,
         page_size 1-50."""
         body: T.LegalSearchIn = _clean({  # type: ignore[assignment]
             "name": name, "type": type, "state": state, "district": district, "court": court, "level": level,
