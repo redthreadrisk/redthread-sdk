@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redthreadrisk"
+dynamic = ["version"]
+description = "Python client for the RedThread compliance API: sanctions, PEP and watchlist screening, monitoring, risk scoring and transaction monitoring"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "RedThread" }]
+dependencies = ["httpx>=0.27,<1", "typing_extensions>=4.6; python_version < '3.11'"]
+keywords = ["aml", "kyc", "kyb", "sanctions", "pep", "screening", "compliance", "watchlist", "redthread"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://redthreadrisk.com"
+Documentation = "https://redthreadrisk.com/docs/sdks/python"
+"API reference" = "https://redthreadrisk.com/docs/api"
+Source = "https://github.com/redthreadrisk/redthread-sdk"
+Issues = "https://github.com/redthreadrisk/redthread-sdk/issues"
+Changelog = "https://github.com/redthreadrisk/redthread-sdk/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["redthreadrisk"]
+
+[tool.setuptools.dynamic]
+version = { attr = "redthreadrisk._version.__version__" }
+
+[tool.setuptools.package-data]
+redthreadrisk = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

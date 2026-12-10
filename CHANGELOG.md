@@ -1,0 +1,21 @@
+# Changelog
+
+Both packages follow [semantic versioning](https://semver.org). Python and JavaScript are versioned and tagged
+separately (`python-v*`, `js-v*`).
+
+## 0.1.0 (Python and JavaScript)
+
+First public release.
+
+- `RedThread` client covering every public `/rt/v1` endpoint: search, advanced search, coverage, cases and case
+  reports (PDF / XLSX), monitors and alerts, batch screening, entities, screening rules, casework, risk scoring
+  and ownership graphs, transaction monitoring, AI review, adverse media and reporting.
+- Locked search results (accounts without a search allowance): typed `LockedSearchResult` and an `is_locked` /
+  `isLocked` helper.
+- Error classes per status, including `PaymentRequiredError` (402) with an absolute `upgrade_url` /
+  `upgradeUrl`, `RateLimitError` with `retry_after` / `retryAfter`, and `APIConnectionError`.
+- Retries with backoff and jitter on 429, 5xx and connection errors, honouring `Retry-After`; writes are retried
+  only on 429.
+- `paginate` helper for list endpoints.
+- https-only base URL (plain http allowed for localhost).
+- Request types generated from the public OpenAPI document.

@@ -1,0 +1,74 @@
+name: Release
+
+# Push a tag to publish: python-v0.1.0 -> PyPI, js-v0.1.0 -> npm.
+# No tokens are stored: PyPI uses Trusted Publishing and npm uses trusted publishing with provenance, both through
+# the OIDC token this workflow requests (id-token: write). Each registry must list this repository, this workflow
+# file (release.yml) and the environment name (pypi / npm) as a trusted publisher.
+
+on:
+  push:
+    tags:
+      - "python-v*"
+      - "js-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    if: startsWith(github.ref_name, 'python-v')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/redthreadrisk/
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tag matches the package version
+        run: |
+          v=$(python -c "import re;print(re.search(r'__version__\s*=\s*[\x27\"]([^\x27\"]+)', open('redthreadrisk/_version.py').read()).group(1))")
+          test "python-v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != version $v"; exit 1; }
+      - run: pip install -e ".[test]" build twine
+      - run: pytest -q
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
+
+  js:
+    if: startsWith(github.ref_name, 'js-v')
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/redthreadrisk
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      # trusted publishing (OIDC, no token) needs npm 11.5.1 or newer
+      - run: npm install -g npm@latest
+      - name: Tag matches the package version
+        run: |
+          v=$(node -p "require('./package.json').version")
+          test "js-v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != version $v"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm publish --provenance --access public
