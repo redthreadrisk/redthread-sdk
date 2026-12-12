@@ -38,7 +38,7 @@ KEY_AUTH_PREFIXES = (
 # Never public, whatever the document says.
 INTERNAL_PATH = re.compile(r"(^|/)(internal|admin|ops|debug|cron|_)(/|$)", re.I)
 
-DESCRIPTION = """Screen people and companies against sanctions, enforcement, defaulter and PEP lists from 960+ sources.
+DESCRIPTION = """Screen people and companies against sanctions, enforcement, defaulter and PEP lists from 1,100+ sources.
 
 Authenticate with `Authorization: Bearer <key>`. Keys starting `rt_test_` hit a sandbox with invented data and no
 usage (try names containing "sanction" or "sandbox"). Rate limits are per key and reported in `X-RateLimit-Limit`,

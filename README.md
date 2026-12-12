@@ -1,7 +1,7 @@
 # RedThread SDKs
 
 Official clients for the [RedThread](https://redthreadrisk.com) compliance API: screen people and companies
-against sanctions, enforcement, defaulter and PEP lists from 960+ sources, monitor them, score customer risk,
+against sanctions, enforcement, defaulter and PEP lists from 1,100+ sources, monitor them, score customer risk,
 map ownership, monitor transactions and report.
 
 | Language | Package | Install | Source |

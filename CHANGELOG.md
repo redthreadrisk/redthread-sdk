@@ -3,6 +3,10 @@
 Both packages follow [semantic versioning](https://semver.org). Python and JavaScript are versioned and tagged
 separately (`python-v*`, `js-v*`).
 
+## 0.1.3 (Python) and 0.1.4 (JavaScript)
+
+- Documentation only: the README now gives the current source count (1,100+). No code changes.
+
 ## 0.1.2 (Python) and 0.1.3 (JavaScript)
 
 - New court source id `court_records`: court records from every court level, including pending cases. Paid

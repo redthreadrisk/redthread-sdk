@@ -1,7 +1,7 @@
 # redthreadrisk (Python)
 
 The official Python client for the [RedThread](https://redthreadrisk.com) compliance API. Screen people and
-companies against sanctions, enforcement, defaulter and PEP lists from 960+ sources, then monitor them, score
+companies against sanctions, enforcement, defaulter and PEP lists from 1,100+ sources, then monitor them, score
 customer risk, map ownership, monitor transactions and report.
 
 - Typed: request bodies are `TypedDict`s generated from the API's OpenAPI document; the package ships `py.typed`.
